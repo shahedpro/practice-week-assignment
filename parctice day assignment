@@ -1,0 +1,120 @@
+// Abstract class Animal
+abstract class Animal {
+  // Private field
+  String _name;
+
+  // Constructor
+  Animal(this._name);
+
+  // Abstract method
+  void makeSound();
+
+  // Concrete method
+  String getName() {
+    return _name;
+  }
+}
+
+// Lion Class
+class Lion extends Animal {
+  double _maneSize; // private property
+
+  Lion(String name, this._maneSize) : super(name);
+
+  // getter
+  double get maneSize => _maneSize;
+
+  // setter with validation
+  set maneSize(double size) {
+    if (size > 0) {
+      _maneSize = size;
+    } else {
+      throw Exception("Mane size must be positive!");
+    }
+  }
+
+  @override
+  void makeSound() {
+    print("Roarrr!");
+  }
+}
+
+// Elephant Class
+class Elephant extends Animal {
+  double _trunkLength; // private property
+
+  Elephant(String name, this._trunkLength) : super(name);
+
+  // getter
+  double get trunkLength => _trunkLength;
+
+  // Setter with validation
+  set trunkLength(double length) {
+    if (length > 0) {
+      _trunkLength = length;
+    } else {
+      throw Exception("Trunk length must be positive!");
+    }
+  }
+
+  @override
+  void makeSound() {
+    print("Pawooo!");
+  }
+}
+
+// Parrot Class
+class Parrot extends Animal {
+  int _vocabularySize; // private property
+
+  Parrot(String name, this._vocabularySize) : super(name) {
+    if (_vocabularySize < 0) {
+      throw Exception("Vocabulary size cannot be negative!");
+    }
+  }
+
+  // getter
+  int get vocabularySize => _vocabularySize;
+
+
+  set vocabularySize(int size) {
+    if (size >= 0) {
+      _vocabularySize = size;
+    } else {
+      throw Exception("Vocabulary size cannot be negative!");
+    }
+  }
+
+  @override
+  void makeSound() {
+    print("Squawk! Hello!");
+  }
+}
+
+
+void main() {
+  // List of Animal objects
+  List<Animal> zoo = [];
+
+
+  zoo.add(Lion("Simba", 1.5));
+  zoo.add(Elephant("Dumbo", 2.8));
+  zoo.add(Parrot("Polly", 50));
+
+  // Loop through animals
+  for (var animal in zoo) {
+    print("Name: ${animal.getName()}");
+
+    if (animal is Lion) {
+      print("Mane Size: ${animal.maneSize} meters");
+    } else if (animal is Elephant) {
+      print("Trunk Length: ${animal.trunkLength} meters");
+    } else if (animal is Parrot) {
+      print("Vocabulary Size: ${animal.vocabularySize} words");
+    }
+
+    // Animal sound
+    animal.makeSound();
+    print("-----------");
+  }
+}
